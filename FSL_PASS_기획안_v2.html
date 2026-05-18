@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1100">
+<title>FSL PASS 기획안 v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --green: #00E676;
+    --green-dim: #00b85a;
+    --green-soft: rgba(0,230,118,0.12);
+    --navy: #0a2540;
+    --dark: #0a0d10;
+    --card: #111519;
+    --card2: #161b22;
+    --border: rgba(0,230,118,0.18);
+    --border-soft: rgba(255,255,255,0.08);
+    --text: #e8edf2;
+    --muted: #7a8a98;
+    --warn: #ff9d4d;
+    --red: #ff5e7e;
+    --blue: #64a0ff;
+    --purple: #c896ff;
+    --pink: #ff7eb6;
+  }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    padding: 40px 28px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+    word-break: keep-all;
+    line-height: 1.55;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .tag {
+    display: inline-block;
+    background: var(--green);
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    letter-spacing: 6px;
+    color: #fff;
+    line-height: 1;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero .sub { margin-top: 10px; font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+
+  /* ONE-LINER */
+  .oneliner {
+    background: linear-gradient(135deg, #0d2218, #101820);
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 36px;
+  }
+  .oneliner .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .oneliner .text { font-size: 14px; color: #fff; line-height: 1.8; }
+  .oneliner .text strong { color: var(--green); }
+
+  /* SECTION */
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before { content: ''; width: 24px; height: 2px; background: var(--green); }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    margin-top: 18px;
+  }
+  .section h3 .num {
+    color: var(--green);
+    font-family: 'Bebas Neue', sans-serif;
+    margin-right: 8px;
+    letter-spacing: 2px;
+  }
+  .section h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    margin: 14px 0 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  table thead { background: var(--navy); }
+  table th {
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--text);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td strong { color: #fff; }
+  table .accent { color: var(--green); font-weight: 700; }
+  table .warn { color: var(--warn); font-weight: 700; }
+  table .blue { color: var(--blue); font-weight: 700; }
+
+  /* CALLOUT */
+  .callout {
+    background: linear-gradient(135deg, #0d2218, #0a1a12);
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .callout strong { color: var(--green); }
+  .callout .label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* PASS CARDS */
+  .pass-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .pass-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+  }
+  .pass-card.paid {
+    border-color: var(--green);
+    background: linear-gradient(160deg, #0d1f14, var(--card));
+  }
+  .pass-card .icon { font-size: 30px; margin-bottom: 10px; }
+  .pass-card .name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .pass-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .free .pass-tag { background: rgba(120,130,150,0.2); color: var(--muted); }
+  .paid .pass-tag { background: rgba(0,230,118,0.18); color: var(--green); }
+  .pass-note { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .pass-note strong { color: var(--text); }
+
+  /* BOOST BANNER */
+  .boost-banner {
+    background: linear-gradient(135deg, #0d2218, #0a1a12);
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .boost-icon { font-size: 32px; }
+  .boost-title { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 5px; }
+  .boost-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .boost-desc strong { color: #fff; }
+  .boost-x {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--green);
+    margin-left: auto;
+    line-height: 1;
+  }
+
+  /* DIFF CARDS */
+  .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .diff-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .diff-card .icon { font-size: 22px; margin-bottom: 8px; }
+  .diff-card .title { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+  .diff-card .desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* PRINCIPLES */
+  .princ-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .princ-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 14px;
+  }
+  .princ-num {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--green);
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .princ-title { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .princ-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+  /* MEASURE FUNNEL (7-2) */
+  .measure-funnel {
+    background: var(--card);
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 14px;
+  }
+  .mf-label {
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+  .mf-stages {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .mf-box {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 10px;
+    flex: 1;
+    text-align: center;
+  }
+  .mf-num {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--green);
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .mf-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .mf-arrow {
+    color: var(--green);
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* FUNNEL VISUAL */
+  .funnel-vis {
+    background: linear-gradient(135deg, #0d2218, #101820);
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 14px;
+  }
+  .funnel-stages {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .fs-stage {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+    position: relative;
+  }
+  .fs-stage.critical {
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px var(--green);
+  }
+  .fs-stage .fs-num {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--green);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .fs-stage .fs-name { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .fs-stage .fs-en { font-size: 10px; color: var(--muted); margin-bottom: 6px; }
+  .fs-stage .fs-mult {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--green);
+    letter-spacing: 1px;
+  }
+  .fs-critical-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--green);
+    color: #000;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* PLTV HIGHLIGHT */
+  .pltv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .pltv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .pltv-card.combined {
+    background: linear-gradient(135deg, #0d2218, #101820);
+    border-color: var(--green);
+  }
+  .pltv-card .pl-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .pltv-card .pl-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--green);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .pltv-card .pl-sub {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* RISK */
+  .risk-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .risk-row {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 24px 1fr 2fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .risk-row .risk-icon { font-size: 18px; color: var(--warn); }
+  .risk-row .risk-name { font-size: 13px; font-weight: 700; color: #fff; }
+  .risk-row .risk-resp { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .risk-row .risk-resp strong { color: var(--green); }
+
+  /* ACTION */
+  .action-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  .action-box .at {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .action-box ul { list-style: none; }
+  .action-box ul li {
+    font-size: 12px;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.7;
+    margin-bottom: 4px;
+  }
+  .action-box ul li::before { content: '□'; position: absolute; left: 0; color: var(--green); }
+  .action-box ul li strong { color: var(--green); }
+
+  /* FOOTER */
+  .end {
+    margin-top: 50px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 720px) {
+    .pass-grid, .diff-grid, .princ-grid, .pltv-grid, .funnel-stages { grid-template-columns: 1fr; }
+    .risk-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">FC ONLINE eSPORTS</div>
+  <h1>FSL <span>PASS</span></h1>
+  <div class="sub">기본 구성안 및 기획안 · 2026 FSL SUMMER 넉아웃 ~ 그랜드 파이널 연동</div>
+</div>
+
+<!-- ONE-LINER -->
+<div class="oneliner">
+  <div class="label">⚡ 한 줄 결론</div>
+  <div class="text">
+    FSL PASS는 <strong>"시청 → 게임 행동·결제"</strong>의 가치 사슬을 정량 증명하기 위한 실험 장치.
+    <strong>그룹 스테이지 기간에 계정 연동 푸시 이벤트로 시청 모수를 사전 확보</strong>한 뒤, 넉아웃부터 그랜드 파이널까지 본격 운영.
+    일반 유저 → e스포츠 유저 전환률 · <strong>e스포츠 1차분석 효과</strong>를 본 패스로 재검증한다.
+  </div>
+</div>
+
+<!-- 0. PRE-STAGE -->
+<div class="section">
+  <div class="section-title">0. 사전 단계 — 계정 연동 푸시 이벤트</div>
+  <table>
+    <tr><td style="width:25%;"><strong>운영 기간</strong></td><td>2026 FSL SUMMER <span class="accent">그룹 스테이지 기간</span> (FSL PASS 출시 전)</td></tr>
+    <tr><td><strong>목적</strong></td><td>시청 데이터 모수 사전 확보 / 패스 출시 시점 시청 미션 정상 운영 가능하도록 준비</td></tr>
+    <tr><td><strong>혜택</strong></td><td>SOOP · 치지직 넥슨 계정 연동 완료 시 인게임 보상 지급 (소량 BP · 강화권 등)</td></tr>
+    <tr><td><strong>측정 KPI</strong></td><td>연동 완료자 수 → FSL PASS 출시 시점 <strong>시청 미션 잠재 모수</strong></td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">전략적 의미</span>
+    FSL PASS의 핵심 미션이 시청 기반인 만큼, 계정 연동 모수 확보가 KPI 정량 증명의 선결 조건. 그룹 스테이지를 사전 모수 확보 기간으로 활용.
+  </div>
+</div>
+
+<!-- 1. 운영 -->
+<div class="section">
+  <div class="section-title">1. 운영 기간 및 출시 맥락</div>
+  <table>
+    <tr><td style="width:25%;"><strong>출시 시점</strong></td><td>2026 FSL SUMMER <span class="accent">조별 예선 종료 이후</span> (7월 말 점검 후)</td></tr>
+    <tr><td><strong>운영 기간</strong></td><td>2026 FSL SUMMER <span class="accent">넉아웃 스테이지 ~ 그랜드 파이널</span></td></tr>
+    <tr><td><strong>보상 수령 마감</strong></td><td>그랜드 파이널 종료 후 <strong>1주일 이내</strong></td></tr>
+    <tr><td><strong>선결 조건</strong></td><td>그룹 스테이지 기간 계정 연동 푸시 이벤트 완료 / FSL 서머 일정 확정</td></tr>
+  </table>
+</div>
+
+<!-- 2. 패스 티어 -->
+<div class="section">
+  <div class="section-title">2. 패스 티어 구조 — 2티어 단순화</div>
+  <div class="pass-grid">
+    <div class="pass-card free">
+      <div class="icon">🆓</div>
+      <div class="name">무료 패스</div>
+      <div class="pass-tag">FREE</div>
+      <div class="pass-note">기본 보상 트랙<br>FSL 미션 <strong>전체 참여 가능</strong></div>
+    </div>
+    <div class="pass-card paid">
+      <div class="icon">🏆</div>
+      <div class="name">챔피언 패스</div>
+      <div class="pass-tag">PAID</div>
+      <div class="pass-note">추가 보상 트랙<br><strong>특전 상품 구매권 (10회 한도)</strong></div>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="label">티어 단순화 이유</span>
+    FSL PASS는 단일 시즌·단일 BM 실험 목적. 3티어 분산보다 무료 vs 챔피언 2티어로 단순화하여 "e스포츠 유료 패스의 의사결정 지점"을 명확히 측정.
+  </div>
+</div>
+
+<!-- 3. 미션 -->
+<div class="section">
+  <div class="section-title">3. FSL PASS 미션 구조</div>
+
+  <h3><span class="num">3-1.</span>일간 플레이 미션 <span style="color:var(--green); font-size:11px; margin-left:6px;">★ 경기일 ×2 / 그랜드 파이널 주간 ×3</span></h3>
+  <table>
+    <thead><tr><th>미션</th><th>조건</th><th>기본 포인트</th><th>부스트</th></tr></thead>
+    <tr><td><strong>☀️ 접속</strong></td><td>접속 100분</td><td class="accent">00P</td><td>경기일 ×2 / 그랜드 파이널 ×3</td></tr>
+    <tr><td><strong>⚽ 경기 5판</strong></td><td>공식·친선 경기 5판</td><td class="accent">00P</td><td>경기일 ×2 / 그랜드 파이널 ×3</td></tr>
+    <tr><td><strong>⚽ 경기 10판</strong></td><td>공식·친선 경기 10판</td><td class="accent">00P</td><td>경기일 ×2 / 그랜드 파이널 ×3</td></tr>
+    <tr><td><strong>💹 이적시장</strong></td><td>구매 또는 판매 10회</td><td class="accent">00P</td><td>경기일 ×2 / 그랜드 파이널 ×3</td></tr>
+  </table>
+
+  <h3><span class="num">3-2.</span>주간 플레이 미션</h3>
+  <table>
+    <thead><tr><th>미션</th><th>조건</th><th>포인트</th></tr></thead>
+    <tr><td><strong>📅 접속 3일</strong></td><td>주간 접속 3일</td><td class="accent">00P</td></tr>
+    <tr><td><strong>📅 접속 5일</strong></td><td>주간 접속 5일</td><td class="accent">00P</td></tr>
+    <tr><td><strong>📅 접속 7일</strong></td><td>주간 접속 7일 (풀)</td><td class="accent">00P</td></tr>
+    <tr><td><strong>⚽ 경기 60판</strong></td><td>주간 공식·친선 경기 60판</td><td class="accent">1판당 00P</td></tr>
+    <tr><td><strong>⏱️ 접속 시간</strong></td><td>주간 접속 시간 600분</td><td class="accent">60분당 00P</td></tr>
+  </table>
+
+  <h3><span class="num">3-3.</span>주간 e스포츠 미션 <span style="color:var(--green); font-size:11px; margin-left:6px;">★ 시청 포인트: 넉아웃 &lt; 파이널 &lt; 그랜드 파이널</span></h3>
+  <table>
+    <thead><tr><th>미션</th><th>조건</th><th>포인트</th></tr></thead>
+    <tr><td><strong>🎯 승패예측 참여</strong></td><td>FSL 승패예측 1회 이상 예측</td><td class="accent">00P</td></tr>
+    <tr><td><strong>✅ 승패예측 적중</strong></td><td>FSL 승패예측 적중 시</td><td class="accent">1회당 00P</td></tr>
+    <tr><td><strong>🎬 넉아웃 시청 90분</strong></td><td>SOOP·치지직 연동 계정으로 FSL 경기 90분 시청</td><td class="accent">00P</td></tr>
+    <tr><td><strong>🎬 넉아웃 시청 120분</strong></td><td>SOOP·치지직 연동 계정으로 FSL 경기 120분 시청</td><td class="accent">00P (↑)</td></tr>
+    <tr><td><strong>🎬 파이널 시청 90분</strong></td><td>SOOP·치지직 연동 계정으로 FSL 경기 90분 시청</td><td class="accent">00P (파이널 가산)</td></tr>
+    <tr><td><strong>🎬 파이널 시청 120분</strong></td><td>SOOP·치지직 연동 계정으로 FSL 경기 120분 시청</td><td class="accent">00P (파이널 가산)</td></tr>
+  </table>
+
+  <h3><span class="num">3-4.</span>스페셜 e스포츠 미션</h3>
+  <table>
+    <thead><tr><th>미션</th><th>조건</th><th>보상</th></tr></thead>
+    <tr><td><strong>🚩 응원팀 설정</strong></td><td>응원팀 등록</td><td class="accent">00P + 응원팀 인게임 유니폼</td></tr>
+    <tr><td><strong>🏆 그랜드 파이널 60분</strong></td><td>그랜드 파이널 경기 60분 시청</td><td class="accent">00P (최고 포인트)</td></tr>
+    <tr><td><strong>🏆 그랜드 파이널 120분</strong></td><td>그랜드 파이널 경기 120분 시청</td><td class="accent">00P (최고 포인트)</td></tr>
+  </table>
+
+  <h3><span class="num">3-5.</span>포인트 산정 규칙 — 사업팀 확정 필요</h3>
+  <table>
+    <tr><td><strong>일 최대 획득 포인트</strong></td><td>경기일 vs 비경기일 구분 산정</td></tr>
+    <tr><td><strong>주 최대 획득 포인트</strong></td><td>경기일 포함 주 vs 미포함 주 구분 산정</td></tr>
+    <tr><td><strong>포인트 보상 구간</strong></td><td>IM패스와 동일하게 보상 구간 설정, 패스 MAX 포인트 설정</td></tr>
+    <tr><td><strong>시청 미션 포인트 차등</strong></td><td>넉아웃 < 파이널 < 그랜드 파이널 순으로 포인트 차등 적용</td></tr>
+  </table>
+</div>
+
+<!-- 4. 부스트 -->
+<div class="section">
+  <div class="section-title">4. 부스트 메커니즘</div>
+  <div class="boost-banner">
+    <div class="boost-icon">⚡</div>
+    <div>
+      <div class="boost-title">일간 플레이 미션 자동 부스트</div>
+      <div class="boost-desc">
+        경기일(넉아웃·파이널 방영일) <strong style="color:#fff;">×2</strong> · 그랜드 파이널 주간 <strong style="color:#fff;">×3</strong><br>
+        <span style="font-size:11px;">"경기 시청 → 게임 접속·플레이" 보상 가속화. 그랜드 파이널 주간 = 시즌 피크 임팩트</span>
+      </div>
+    </div>
+    <div class="boost-x">×3</div>
+  </div>
+</div>
+
+<!-- 5. 추첨 -->
+<div class="section">
+  <div class="section-title">5. 시즌 추첨 이벤트</div>
+  <table>
+    <tr><td style="width:25%;"><strong>응모 조건</strong></td><td>FSL SUMMER 시즌 종료 시점 <strong>0,000P 이상</strong> 달성 시 자동 응모</td></tr>
+    <tr><td><strong>당첨 인원</strong></td><td>무료 패스 <strong>50명</strong> / 챔피언 패스 <strong>50명</strong> (총 100명)</td></tr>
+    <tr><td><strong>보상 구성</strong></td><td>패스권 등급에 따라 상이한 보상 적용 (챔피언 패스 보상 &gt; 무료 패스 보상)</td></tr>
+  </table>
+</div>
+
+<!-- 6. 차별화 -->
+<div class="section">
+  <div class="section-title">6. 차별화 포인트</div>
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="icon">💳</div>
+      <div class="title">26FSL 클래스 연동</div>
+      <div class="desc">26FSL 클래스 및 실제 리그 일정과 연동된 보상 설계</div>
+    </div>
+    <div class="diff-card">
+      <div class="icon">🔗</div>
+      <div class="title">시청 ↔ 플레이 연계</div>
+      <div class="desc">e스포츠 시청 행동과 실제 게임 플레이를 보상 루프로 연결</div>
+    </div>
+    <div class="diff-card">
+      <div class="icon">🎯</div>
+      <div class="title">응원·예측 포인트화</div>
+      <div class="desc">응원팀 등록 및 승패예측 시스템을 포인트 보상 구조에 통합</div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. KPI -->
+<div class="section">
+  <div class="section-title">7. KPI 측정 프레임워크</div>
+
+  <h3><span class="num">7-1.</span>측정 원칙 3가지</h3>
+  <div class="princ-grid" style="margin-bottom:18px;">
+    <div class="princ-card">
+      <div class="princ-num">01</div>
+      <div class="princ-title">FSL 시청자 단위 측정</div>
+      <div class="princ-desc">패스 구매자가 아닌 시청 행동을 측정 단위로 삼는다</div>
+    </div>
+    <div class="princ-card">
+      <div class="princ-num">02</div>
+      <div class="princ-title">Within-Subject 비교</div>
+      <div class="princ-desc">같은 유저의 시청 전·후 행동 변화로 e스포츠 영향 격리 측정</div>
+    </div>
+    <div class="princ-card">
+      <div class="princ-num">03</div>
+      <div class="princ-title">Incremental 효과</div>
+      <div class="princ-desc">패스 구매자의 행동 변화량·증분효과 중심 측정</div>
+    </div>
+  </div>
+
+  <h3><span class="num">7-2.</span>핵심 측정 Funnel</h3>
+  <div class="measure-funnel">
+    <div class="mf-label">e스포츠 가치 증명 — 5단계 전환률</div>
+    <div class="mf-stages">
+      <div class="mf-box">
+        <div class="mf-num">01</div>
+        <div class="mf-name">시청</div>
+      </div>
+      <div class="mf-arrow">▶</div>
+      <div class="mf-box">
+        <div class="mf-num">02</div>
+        <div class="mf-name">예측·응원</div>
+      </div>
+      <div class="mf-arrow">▶</div>
+      <div class="mf-box">
+        <div class="mf-num">03</div>
+        <div class="mf-name">게임 접속</div>
+      </div>
+      <div class="mf-arrow">▶</div>
+      <div class="mf-box">
+        <div class="mf-num">04</div>
+        <div class="mf-name">플레이</div>
+      </div>
+      <div class="mf-arrow">▶</div>
+      <div class="mf-box">
+        <div class="mf-num">05</div>
+        <div class="mf-name">구매·BP 거래</div>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="num">7-3.</span>KPI 카테고리별 측정 항목</h3>
+
+  <!-- A. 게임 행동 변화 - pLTV -->
+  <h4>(A) 게임 행동 변화 지표 — 직접 가치 · 행동 가치 · pLTV</h4>
+  <div style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.6;">
+    기존 분석 결과 e스포츠 유저는 일반 유저 대비 모든 행동 지표에서 우위. 본 패스 운영 후 실제 시청 유저의 행동 지표 변화를 동일 프레임으로 측정.
+  </div>
+
+  <div class="pltv-grid">
+    <div class="pltv-card">
+      <div class="pl-label">직접 가치 지수</div>
+      <div class="pl-value">2.05x</div>
+      <div class="pl-sub">트래픽 및 과금</div>
+    </div>
+    <div class="pltv-card">
+      <div class="pl-label">행동 가치 지수</div>
+      <div class="pl-value">1.79x</div>
+      <div class="pl-sub">게임 몰입도 및 투자</div>
+    </div>
+    <div class="pltv-card combined">
+      <div class="pl-label" style="color:var(--green);">종합 pLTV 임팩트</div>
+      <div class="pl-value">3.66x</div>
+      <div class="pl-sub">기존 분석 baseline → 본 패스로 재검증</div>
+    </div>
+  </div>
+
+  <table style="margin-top:12px;">
+    <thead><tr><th colspan="3" style="color:var(--green);">직접 가치 지수 — 트래픽 및 과금</th></tr></thead>
+    <tr><th>지표</th><th style="text-align:center;">기존 분석 (e스포츠 vs 일반)</th><th>본 패스 측정</th></tr>
+    <tr><td><strong>접속률 (%)</strong></td><td style="text-align:center;"><span class="accent">×2.46</span></td><td>패스 보유자·시청 유저 접속률 변화</td></tr>
+    <tr><td><strong>플레이타임 (DT)</strong></td><td style="text-align:center;"><span class="accent">×1.49</span></td><td>시청 전·후 4주 DT 변화</td></tr>
+    <tr><td><strong>과금 ARPU (원)</strong></td><td style="text-align:center;"><span class="accent">×1.94</span></td><td>시청 전·후 ARPU 변화</td></tr>
+    <tr><td><strong>공식경기 1v1 시간</strong></td><td style="text-align:center;"><span class="accent">×2.14</span></td><td>공식경기 참여 시간 증가율</td></tr>
+  </table>
+
+  <table>
+    <thead><tr><th colspan="3" style="color:var(--green);">행동 가치 지수 — 게임 몰입도 및 투자 행동</th></tr></thead>
+    <tr><th>지표</th><th style="text-align:center;">기존 분석 (e스포츠 vs 일반)</th><th>본 패스 측정</th></tr>
+    <tr><td><strong>스쿼드 변경 횟수</strong></td><td style="text-align:center;"><span class="accent">×2.40</span></td><td>시청 시작 후 4주 스쿼드 변경 변화</td></tr>
+    <tr><td><strong>이적시장 이용 횟수</strong></td><td style="text-align:center;"><span class="accent">×1.80</span></td><td>이적시장 거래 횟수 변화</td></tr>
+    <tr><td><strong>강화 시도 횟수</strong></td><td style="text-align:center;"><span class="accent">×2.20</span></td><td>강화 시도 횟수 변화</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">유저 가치 인덱스 변화 — 기존 분석 검증값</span>
+    e스포츠 시청 유저 <strong>Base 100 → 130 (+30%)</strong> &nbsp;|&nbsp; 미시청 모집군 <strong>Base 100 → 85 (-15%)</strong><br>
+    <span style="font-size:11px;">→ 본 패스 측정: 시청 미션 달성 유저의 가치 인덱스 변화 추적</span>
+  </div>
+
+  <!-- B. 리텐션 -->
+  <h4>(B) 리텐션 지표</h4>
+  <table>
+    <tr><td><strong>D+7 리텐션</strong></td><td>패스 가입 후 7일 재접속률 (vs 타 웹 이벤트 baseline)</td></tr>
+    <tr><td><strong>D+14 리텐션</strong></td><td>패스 가입 후 14일 재접속률 (FSL 승패예측 이벤트 <span class="accent">47.47%</span> 참고)</td></tr>
+    <tr><td><strong>D+30 리텐션</strong></td><td>패스 가입 후 30일 재접속률 (장기 영향 검증)</td></tr>
+    <tr><td><strong>D+60 리텐션</strong></td><td>패스 가입 후 60일 재접속률 (시즌 종료 후 잔존)</td></tr>
+    <tr><td><strong>다음 시즌 시청 연계율</strong></td><td>FSL SUMMER 시청자의 차기 시즌(스프링) 시청 연계 비율</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">Baseline 비교</span>
+    기존 웹 이벤트 D+7 평균 <strong>28~29%</strong> · FSL 승패예측 이벤트는 <strong>50.09%</strong>로 최고치. FSL PASS는 시청 통합형 이벤트이므로 승패예측 단독 대비 D+7 <strong>50%+ 도달</strong> 여부가 핵심 검증 기준.
+  </div>
+
+  <!-- D. 결제·사업 -->
+  <h4>(D) 결제·사업 지표</h4>
+  <table>
+    <tr><td><strong>타 패스권 비교</strong></td><td>IM패스 동등 시즌의 유료 전환률·평균 ARPU 대비 FSL PASS 성과 비교</td></tr>
+    <tr><td><strong>비결제 → 첫 결제 전환률</strong></td><td>무료 패스 유저 중 챔피언 패스 또는 26FSL 클래스 첫 결제 발생률</td></tr>
+    <tr><td><strong>26FSL 클래스 패키지 구매 전환률</strong></td><td>FSL 시청 유저의 26FSL 클래스 구매 전환률 (시청 유무별 비교)</td></tr>
+    <tr><td><strong>구매자 ARPU 변화</strong></td><td>챔피언 패스 구매자의 시청 미션 참여 전·후 ARPU 변화</td></tr>
+    <tr><td><strong>e스포츠 시청자 ARPU 변화</strong></td><td>시청 시작 전·후 4주 ARPU within-subject 비교</td></tr>
+  </table>
+
+  <!-- F. 부정 시그널 -->
+  <h4 style="color:var(--red);">(F) 부정 시그널 — 위험 신호 모니터링</h4>
+  <table>
+    <tr><td><strong>'넷플릭스화' 유저</strong></td><td>시청 4시간 이상이지만 게임 접속 0회 유저 비율</td></tr>
+    <tr><td><strong>패스 가입 후 7일 내 이탈률</strong></td><td>미션 난이도로 인한 진입 장벽 검증</td></tr>
+    <tr><td><strong>예측 어뷰징 패턴</strong></td><td>동일 IP·계정 군집 비정상 예측</td></tr>
+    <tr><td><strong>커뮤니티 부정 멘션</strong></td><td>인벤·디시·X 등 부정 키워드 모니터링</td></tr>
+  </table>
+</div>
+
+<!-- 8. RISK -->
+<div class="section">
+  <div class="section-title">8. 리스크 및 대응</div>
+  <div class="risk-grid">
+    <div class="risk-row">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-name">계정 연동 미완</div>
+      <div class="risk-resp">SOOP·치지직 연동 지연 시 시청 미션 운영 불가 → <strong>그룹 스테이지 푸시 이벤트로 사전 모수 확보. 미완 시 시청 미션 제외 축소 운영</strong></div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-name">미션 피로도</div>
+      <div class="risk-resp">미션 수 증가로 코어 유저 이탈 → <strong>시청·예측·응원 미션은 선택 조건. 게임플레이만으로 기본 보상 달성 가능</strong></div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-name">파이널 일정 변동</div>
+      <div class="risk-resp">그랜드 파이널 일정 변경 시 부스트·추첨 일정 꼬임 → <strong>일정 변동 자동 연동 처리 룰 사전 수립</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. ACTION -->
+<div class="section">
+  <div class="section-title">9. 선결 과제 및 대응</div>
+
+  <div class="action-box">
+    <div class="at">① 외부 파트너 연동 — 최우선</div>
+    <ul>
+      <li>SOOP · 치지직 넥슨 계정 연동 완료 시점 확정 → 그룹 스테이지 푸시 이벤트 일정 역산</li>
+      <li>시청 로그 수신 포맷 · 인정 기준 합의 (10분 단위 누적, 라이브 한정 등)</li>
+    </ul>
+  </div>
+
+  <div class="action-box">
+    <div class="at">② FSL 일정 lock-in</div>
+    <ul>
+      <li>2026 FSL SUMMER 그룹 스테이지 · 넉아웃 · 그랜드 파이널 일정 확정</li>
+      <li>경기일 · 그랜드 파이널 주간 부스트 일정표 작성</li>
+      <li>그랜드 파이널 일정 변동 시 자동 연동 처리 룰 수립</li>
+    </ul>
+  </div>
+
+  <div class="action-box">
+    <div class="at">③ 사업 — 가격 · 재화 시뮬레이션</div>
+    <ul>
+      <li>일 · 주 최대 획득 포인트 산정 (경기일/비경기일 구분)</li>
+      <li>미션별 P값 확정 — 시청 미션 단가 차등 (넉아웃 < 파이널 < 그랜드 파이널)</li>
+      <li>패스 MAX 포인트 · 보상 구간 설정</li>
+      <li>승패예측 적중 보너스 캡 설정 → 어뷰징 방지</li>
+      <li>26FSL 클래스 출시 동기화 — 추첨 보상 및 챔피언 패스 특전 설계</li>
+    </ul>
+  </div>
+
+  <div class="action-box">
+    <div class="at">④ 데이터 인프라</div>
+    <ul>
+      <li>Snowflake 시청 ↔ 게임 행동 ↔ 결제 통합 뷰 설계</li>
+      <li>FSL 출전 선수 카드 ID 마스터 테이블 정의 (26FSL 클래스 동기화)</li>
+      <li>응원팀 등록 · 변경 로그 트래킹 보강</li>
+      <li>e스포츠 퍼널 5단계 분류 로직 구현 (점수 기반 자동 분류)</li>
+    </ul>
+  </div>
+
+  <div class="action-box">
+    <div class="at">⑤ 리포팅 일정</div>
+    <ul>
+      <li>주간 리포트: 시청 · 미션 · 예측 · 결제 KPI (매주 화)</li>
+      <li>단계별 분석 리포트: 넉아웃 종료 · 그랜드 파이널 종료 직후</li>
+      <li>최종 임팩트 리포트: 시즌 종료 + 30일 시점 → <strong>e스포츠 가치 정량 증명 보고</strong></li>
+    </ul>
+  </div>
+</div>
+
+<div class="end">FSL PASS 기획안 · v2.0 · 2026 FSL SUMMER 넉아웃~그랜드 파이널 연동안</div>
+
+</body>
+</html>
